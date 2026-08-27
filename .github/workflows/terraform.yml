@@ -1,0 +1,32 @@
+name: terraform
+
+# Static checks on every push and pull request. This is formatting + validation
+# only, it never contacts AWS and needs no credentials, so it's safe on a public
+# repo and costs nothing.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    name: fmt + validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ">=1.10"
+
+      - name: Check formatting
+        run: terraform fmt -check -recursive
+
+      - name: Initialize the project (no backend, no credentials)
+        run: terraform init -backend=false
+
+      - name: Validate the project
+        run: terraform validate

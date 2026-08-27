@@ -1,0 +1,39 @@
+# --- Terraform ------------------------------------------------------------
+# Local state holds the full mapping of your infrastructure and can contain
+# secrets. Never commit it.
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Crash logs
+crash.log
+crash.*.log
+
+# Real variable files may hold account-specific values. Keep the .example,
+# ignore the real ones.
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+
+# Provider plugins working dir. (Note: DO commit .terraform.lock.hcl — it
+# pins provider versions for reproducible installs, so it is NOT ignored.)
+.terraform/
+
+# Saved plans (can contain sensitive values)
+*.tfplan
+
+# Override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# --- Python (helper scripts / notebook) -----------------------------------
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# --- Local / editor -------------------------------------------------------
+.DS_Store
+.vscode/

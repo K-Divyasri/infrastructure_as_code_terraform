@@ -1,0 +1,19 @@
+# Copy this file to terraform.tfvars and adjust the values.
+#   cp terraform.tfvars.example terraform.tfvars
+#
+# terraform.tfvars is gitignored, so your real settings never get committed.
+
+aws_region   = "us-east-1"
+project_name = "datalake-demo"
+environment  = "dev"
+
+# Create the extra bucket for Athena query results.
+create_athena_bucket = true
+
+# Convenient for a demo so `destroy` can clean up non-empty buckets.
+# Set to false if you ever put data you care about in the lake.
+force_destroy_buckets = true
+
+# Leave the crawler on-demand (recommended for free tier). To run it on a
+# schedule instead, set a cron expression, e.g.:
+# crawler_schedule = "cron(0 6 * * ? *)"   # every day at 06:00 UTC
